@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NEXAURA — Premium Contemporary Clothing. Order via WhatsApp for instant service." />
+  <title>NEXAURA — Premium Contemporary Clothing</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Edit brand colors here
+    ============================================================ */
+    :root {
+      --clr-bg:       #0c0b09;
+      --clr-surface:  #141210;
+      --clr-card:     #1a1814;
+      --clr-border:   #2e2b26;
+      --clr-gold:     #c8a96e;
+      --clr-gold-lt:  #e2c99a;
+      --clr-text:     #f0ebe3;
+      --clr-muted:    #8a7f72;
+      --clr-wa:       #25d366;
+      --clr-wa-dark:  #1da851;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --radius:       4px;
+      --transition:   0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      /* WhatsApp Business Number — change here to update everywhere */
+      --wa-number:    "923154362231";
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--clr-bg);
+      color: var(--clr-text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container {
+      max-width: 1280px;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--clr-gold);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--clr-text);
+    }
+
+    /* Thin gold horizontal rule */
+    .rule {
+      width: 48px;
+      height: 1px;
+      background: var(--clr-gold);
+      margin-block: 1rem;
+    }
+
+    /* ============================================================
+       GRAIN OVERLAY (texture effect)
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding-block: 1.25rem;
+      transition: background var(--transition), backdrop-filter var(--transition);
+    }
+
+    .nav.scrolled {
+      background: rgba(12, 11, 9, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav__logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--clr-text);
+      transition: color var(--transition);
+    }
+    .nav__logo span { color: var(--clr-gold); }
+    .nav__logo:hover { color: var(--clr-gold-lt); }
+
+    .nav__links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav__links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+      transition: color var(--transition);
+    }
+    .nav__links a:hover { color: var(--clr-gold); }
+
+    .nav__cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--clr-wa);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2rem;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav__cta:hover { background: var(--clr-wa-dark); transform: translateY(-1px); }
+    .nav__cta svg { flex-shrink: 0; }
+
+    /* Mobile nav toggle */
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav__burger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--clr-text);
+      transition: var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__burger { display: flex; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Left half — text */
+    .hero__left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--clr-gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s forwards;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--clr-text);
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--clr-gold);
+    }
+
+    .hero__sub {
+      max-width: 36ch;
+      font-size: 0.9rem;
+      color: var(--clr-muted);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.7s forwards;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.9s forwards;
+    }
+
+    /* Right half — image mosaic */
+    .hero__right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__img-main {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1612 0%, #2a2318 100%);
+      overflow: hidden;
+    }
+
+    .hero__img-main img {
+      opacity: 0.6;
+      transform: scale(1.05);
+      animation: slowZoom 12s ease-in-out infinite alternate;
+    }
+
+    /* Decorative overlay lines */
+    .hero__right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--clr-bg) 0%, transparent 30%);
+      z-index: 1;
+    }
+
+    .hero__badge {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2rem;
+      z-index: 3;
+      width: 100px;
+      height: 100px;
+      border: 1px solid var(--clr-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      color: var(--clr-gold);
+      animation: rotateBadge 20s linear infinite;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+      animation: fadeUp 1s 1.2s both;
+    }
+    .hero__scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--clr-gold), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 50svh;
+      }
+      .hero__left { padding-top: 7rem; }
+      .hero__right { grid-row: 2; }
+      .hero__right::after { background: linear-gradient(to bottom, var(--clr-bg) 0%, transparent 40%); }
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+    }
+
+    .btn--primary {
+      background: var(--clr-gold);
+      color: var(--clr-bg);
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+    }
+    .btn--primary:hover {
+      background: var(--clr-gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 169, 110, 0.25);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--clr-text);
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+    }
+    .btn--outline:hover {
+      border-color: var(--clr-gold);
+      color: var(--clr-gold);
+      transform: translateY(-2px);
+    }
+
+    .btn--wa {
+      background: var(--clr-wa);
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: var(--radius);
+    }
+    .btn--wa:hover {
+      background: var(--clr-wa-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+    }
+
+    /* ============================================================
+       MARQUEE STRIP
+    ============================================================ */
+    .marquee-strip {
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+      overflow: hidden;
+      padding-block: 0.85rem;
+      background: var(--clr-surface);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    .marquee-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--clr-gold);
+    }
+
+    /* ============================================================
+       SECTION SPACING
+    ============================================================ */
+    section { padding-block: clamp(4rem, 10vw, 8rem); }
+
+    /* ============================================================
+       COLLECTION INTRO
+    ============================================================ */
+    .collection-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+    .collection-intro__right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .collection-intro__stat {
+      display: flex;
+      flex-direction: column;
+      margin-top: 2rem;
+    }
+    .collection-intro__stat strong {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--clr-gold);
+      line-height: 1;
+    }
+    .collection-intro__stat span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--clr-muted);
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .collection-intro { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* ============================================================
+       PRODUCT GRID
+    ============================================================ */
+    .products-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ---- PRODUCT CARD ---- */
+    .product-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+      border-color: var(--clr-gold);
+    }
+
+    .product-card__img {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      background: #1e1a14;
+    }
+
+    /* Placeholder gradient when no real image is used */
+    .product-card__img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-card__img img,
+    .product-card__img-placeholder {
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-card__img img,
+    .product-card:hover .product-card__img-placeholder { transform: scale(1.06); }
+
+    .product-card__badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--clr-gold);
+      color: var(--clr-bg);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 2rem;
+      z-index: 1;
+    }
+
+    .product-card__wishlist {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 34px; height: 34px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--clr-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1;
+      transition: var(--transition);
+      color: var(--clr-muted);
+    }
+    .product-card__wishlist:hover { border-color: #e74c3c; color: #e74c3c; }
+    .product-card__wishlist.active { color: #e74c3c; border-color: #e74c3c; }
+
+    .product-card__body {
+      padding: 1.25rem 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-card__category {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .product-card__name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--clr-text);
+      margin-bottom: 0.4rem;
+      line-height: 1.25;
+    }
+
+    .product-card__desc {
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .product-card__sizes {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
+    .size-btn {
+      min-width: 32px;
+      height: 30px;
+      padding-inline: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--clr-border);
+      border-radius: 2px;
+      color: var(--clr-muted);
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .size-btn:hover, .size-btn.selected {
+      border-color: var(--clr-gold);
+      color: var(--clr-gold);
+      background: rgba(200, 169, 110, 0.08);
+    }
+
+    .product-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .product-card__price {
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card__price strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--clr-text);
+    }
+    .product-card__price del {
+      font-size: 0.75rem;
+      color: var(--clr-muted);
+    }
+
+    .btn-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--clr-wa);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.1rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-order:hover {
+      background: var(--clr-wa-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    }
+    .btn-order:active { transform: translateY(0); }
+
+    /* ============================================================
+       WHY NEXAURA (Features)
+    ============================================================ */
+    .features {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .feature-item__icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--clr-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-gold);
+    }
+    .feature-item__title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--clr-text);
+    }
+    .feature-item p {
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    .how-header { text-align: center; margin-bottom: 3.5rem; }
+    .how-header .rule { margin-inline: auto; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2rem;
+      position: relative;
+    }
+
+    /* Connector line between steps (desktop only) */
+    @media (min-width: 700px) {
+      .steps::before {
+        content: '';
+        position: absolute;
+        top: 22px; left: calc(12.5% + 22px); right: calc(12.5% + 22px);
+        height: 1px;
+        background: repeating-linear-gradient(to right, var(--clr-gold) 0%, var(--clr-gold) 6px, transparent 6px, transparent 14px);
+        z-index: 0;
+      }
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step__num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--clr-card);
+      border: 1px solid var(--clr-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--clr-gold);
+    }
+    .step h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--clr-text);
+    }
+    .step p {
+      font-size: 0.78rem;
+      color: var(--clr-muted);
+      line-height: 1.6;
+      max-width: 20ch;
+    }
+
+    /* ============================================================
+       CONTACT / CTA BAND
+    ============================================================ */
+    .cta-band {
+      background: var(--clr-gold);
+      padding-block: 4rem;
+    }
+    .cta-band__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 300;
+      color: var(--clr-bg);
+      line-height: 1.1;
+    }
+    .cta-band h2 em { font-style: italic; }
+    .cta-band p { font-size: 0.85rem; color: rgba(12,11,9,0.65); margin-top: 0.5rem; }
+    .btn--cta-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--clr-bg);
+      color: var(--clr-gold);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .btn--cta-dark:hover { background: #1a1814; transform: translateY(-2px); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding-block: 3rem 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--clr-text);
+      margin-bottom: 0.75rem;
+    }
+    .footer-brand h2 span { color: var(--clr-gold); }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+      line-height: 1.7;
+      max-width: 28ch;
+    }
+
+    .footer-col h4 {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--clr-gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: var(--clr-muted);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--clr-text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--clr-border);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem;
+      color: var(--clr-muted);
+    }
+    .footer-bottom a { color: var(--clr-gold); }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       ORDER MODAL
+    ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: calc(var(--radius) * 2);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90svh;
+      overflow-y: auto;
+      transform: translateY(20px);
+      transition: transform var(--transition);
+      position: relative;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal__close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: transparent;
+      border: 1px solid var(--clr-border);
+      border-radius: 50%;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--clr-muted);
+      transition: var(--transition);
+    }
+    .modal__close:hover { border-color: var(--clr-text); color: var(--clr-text); }
+
+    .modal h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+    .modal__sub {
+      font-size: 0.78rem;
+      color: var(--clr-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal__product-preview {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .modal__product-preview .preview-icon {
+      width: 36px; height: 36px;
+      border-radius: var(--radius);
+      background: var(--clr-gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal__product-preview strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--clr-text);
+    }
+    .modal__product-preview span {
+      font-size: 0.75rem;
+      color: var(--clr-gold);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      color: var(--clr-text);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      width: 100%;
+      transition: border-color var(--transition);
+      appearance: none;
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7f72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--clr-gold);
+    }
+    .form-group input.error,
+    .form-group select.error { border-color: #e74c3c; }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .field-error {
+      font-size: 0.7rem;
+      color: #e74c3c;
+      display: none;
+    }
+    .field-error.visible { display: block; }
+
+    .modal__footer {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .btn--wa-full {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: var(--clr-wa);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn--wa-full:hover {
+      background: var(--clr-wa-dark);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+    }
+    .modal__disclaimer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--clr-muted);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+    ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--clr-card);
+      border: 1px solid var(--clr-gold);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--clr-text);
+      z-index: 9998;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+      max-width: 320px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slowZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12); }
+    }
+    @keyframes rotateBadge {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes scrollLine {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* Intersection observer animation targets */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo" aria-label="NEXAURA home">NEX<span>·</span>AURA</a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#how">How to Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- WhatsApp contact shortcut in nav -->
+      <a class="nav__cta"
+         href="https://wa.me/923154362231"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Chat on WhatsApp">
+        <!-- WhatsApp icon SVG (inline, no external dependency) -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp
+      </a>
+
+      <button class="nav__burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" aria-label="Hero banner">
+    <div class="hero__left">
+      <p class="hero__eyebrow">New Arrivals — 2025 Collection</p>
+      <h1 class="hero__title">
+        Define Your<br><em>Presence</em>
+      </h1>
+      <p class="hero__sub">
+        NEXAURA crafts contemporary clothing that blends refined elegance with street-forward confidence. Every piece is made to be noticed.
+      </p>
+      <div class="hero__actions">
+        <a href="#collection" class="btn btn--primary">
+          Explore Collection
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://wa.me/923154362231" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat With Us
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__right" aria-hidden="true">
+      <div class="hero__img-main">
+        <!--
+          HERO IMAGE: Replace the src below with your own photo.
+          Recommended: A full-body clothing shot, 800×1200px minimum.
+          The gradient overlay on the left blends it seamlessly into the dark background.
+        -->
+        <img src="0.jpeg"
+             alt="NEXAURA hero fashion"
+             loading="eager" />
+      </div>
+      <div class="hero__badge" role="img" aria-label="Premium Quality Guaranteed">
+        Premium<br>Quality<br>Guaranteed
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE STRIP
+  ============================================================ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- Duplicated for seamless loop -->
+      <span class="marquee-item"><span class="marquee-dot"></span>Premium Quality</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Fast WhatsApp Ordering</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Free Delivery Available</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Exclusive Designs</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Easy Returns</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Handpicked Fabrics</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Premium Quality</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Fast WhatsApp Ordering</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Free Delivery Available</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Exclusive Designs</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Easy Returns</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Handpicked Fabrics</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       COLLECTION INTRO
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="collection-intro reveal">
+        <div class="collection-intro__left">
+          <span class="section-label">Our Story</span>
+          <div class="rule"></div>
+          <h2 class="section-title">Clothing Built for<br>Those Who Stand Out</h2>
+        </div>
+        <div class="collection-intro__right">
+          <p style="color:var(--clr-muted);font-size:.88rem;line-height:1.8;max-width:44ch;">
+            NEXAURA was born from a belief that what you wear is a statement before you say a word. We design pieces that move with you — bold enough to command attention, refined enough to earn respect.
+          </p>
+          <div class="collection-intro__stat">
+            <strong>500+</strong>
+            <span>Happy customers served</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRODUCT COLLECTION
+       To add/edit products: modify the `PRODUCTS` array in the
+       <script> section below. Each product auto-generates a card.
+  ============================================================ -->
+  <section id="collection">
+    <div class="container">
+      <div class="products-header reveal">
+        <div>
+          <span class="section-label">2025 Collection</span>
+          <div class="rule"></div>
+          <h2 class="section-title">Shop the Drop</h2>
+        </div>
+        <a href="https://wa.me/923154362231?text=Hello!%20I%20want%20to%20browse%20your%20full%20catalog."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn--outline"
+           aria-label="View full catalog on WhatsApp">
+          Full Catalog →
+        </a>
+      </div>
+      <!-- Products are injected here by JavaScript -->
+      <div class="products-grid" id="productsGrid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES / WHY NEXAURA
+  ============================================================ -->
+  <section class="features" id="why">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Why Choose Us</span>
+        <div class="rule" style="margin-inline:auto;"></div>
+        <h2 class="section-title">The NEXAURA Promise</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item reveal">
+          <div class="feature-item__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="feature-item__title">Premium Fabrics</h3>
+          <p>Every garment uses hand-selected materials chosen for comfort, durability, and how they drape on the body.</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-item__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="feature-item__title">Fast Dispatch</h3>
+          <p>Orders confirmed via WhatsApp are typically packed and dispatched within 24–48 hours of confirmation.</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-item__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h3 class="feature-item__title">Curated for You</h3>
+          <p>Our team carefully curates each season's collection to ensure every piece feels personal, not mass-produced.</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-item__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <h3 class="feature-item__title">Personal Service</h3>
+          <p>Skip the checkout queues. Order directly on WhatsApp and get real human support at every step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW TO ORDER
+  ============================================================ -->
+  <section id="how">
+    <div class="container">
+      <div class="how-header reveal">
+        <span class="section-label">Simple Process</span>
+        <div class="rule"></div>
+        <h2 class="section-title">How to Order in 4 Steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step__num" aria-hidden="true">1</div>
+          <h4>Browse & Pick</h4>
+          <p>Choose your item, size, and colour from our collection above.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num" aria-hidden="true">2</div>
+          <h4>Tap Order</h4>
+          <p>Hit the green "Order via WhatsApp" button on any product card.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num" aria-hidden="true">3</div>
+          <h4>Fill Details</h4>
+          <p>A quick form captures your name, address & delivery info.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num" aria-hidden="true">4</div>
+          <h4>Send &amp; Done!</h4>
+          <p>WhatsApp opens with your full order pre-written. Just hit Send!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA BAND
+  ============================================================ -->
+  <div class="cta-band" id="contact">
+    <div class="container cta-band__inner">
+      <div>
+        <h2>Can't find what you're<br><em>looking for?</em></h2>
+        <p>Chat with us directly and we'll help you find the perfect piece.</p>
+      </div>
+      <button class="btn--cta-dark"
+              onclick="openGeneralEnquiry()"
+              aria-label="Start a general enquiry on WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Start a WhatsApp Chat
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>NEX<span>·</span>AURA</h2>
+          <p>Premium contemporary clothing crafted for those who refuse to blend in.</p>
+          <!-- Social links placeholder -->
+          <div style="display:flex;gap:.75rem;margin-top:1.25rem;">
+            <a href="https://wa.me/923154362231" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+               style="width:34px;height:34px;border:1px solid var(--clr-border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--clr-muted);transition:var(--transition);"
+               onmouseover="this.style.borderColor='var(--clr-wa)';this.style.color='var(--clr-wa)'"
+               onmouseout="this.style.borderColor='var(--clr-border)';this.style.color='var(--clr-muted)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#collection">New Arrivals</a></li>
+            <li><a href="#collection">Tops &amp; Shirts</a></li>
+            <li><a href="#collection">Trousers</a></li>
+            <li><a href="#collection">Outerwear</a></li>
+            <li><a href="#collection">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Info</h4>
+          <ul>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#how">How to Order</a></li>
+            <li><a href="#why">Why Nexaura</a></li>
+            <li><a href="https://wa.me/923154362231" target="_blank" rel="noopener noreferrer">Size Guide (WhatsApp)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/923154362231" target="_blank" rel="noopener noreferrer">
+                WhatsApp: +92 315 4362231
+              </a>
+            </li>
+            <li><span style="color:var(--clr-muted);font-size:.78rem;">Karachi, Pakistan</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> NEXAURA. All rights reserved.</p>
+        <p>Designed with ♥ — Order via <a href="https://wa.me/923154362231" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       ORDER MODAL (WhatsApp Integration Form)
+  ============================================================ -->
+  <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" role="document">
+      <button class="modal__close" id="modalClose" aria-label="Close order form">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <h3 id="modalTitle">Order via WhatsApp</h3>
+      <p class="modal__sub">Fill in your details and we'll pre-fill your WhatsApp message.</p>
+
+      <!-- Product summary shown at top of modal -->
+      <div class="modal__product-preview" id="productPreview">
+        <div class="preview-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c0b09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div>
+          <strong id="previewName">—</strong>
+          <span id="previewPrice">—</span>
+        </div>
+      </div>
+
+      <!-- ORDER FORM -->
+      <form id="orderForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fieldName">Full Name *</label>
+            <input type="text" id="fieldName" name="name"
+                   placeholder="Ahmed Khan"
+                   autocomplete="name"
+                   maxlength="80"
+                   aria-required="true" />
+            <span class="field-error" id="errName">Please enter your name.</span>
+          </div>
+          <div class="form-group">
+            <label for="fieldPhone">Phone Number *</label>
+            <input type="tel" id="fieldPhone" name="phone"
+                   placeholder="03xx-xxxxxxx"
+                   autocomplete="tel"
+                   maxlength="20"
+                   aria-required="true" />
+            <span class="field-error" id="errPhone">Enter a valid phone number.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fieldSize">Size *</label>
+          <select id="fieldSize" name="size" aria-required="true">
+            <option value="">Select a size…</option>
+            <option value="XS">XS — Extra Small</option>
+            <option value="S">S — Small</option>
+            <option value="M">M — Medium</option>
+            <option value="L">L — Large</option>
+            <option value="XL">XL — Extra Large</option>
+            <option value="XXL">XXL — Double XL</option>
+          </select>
+          <span class="field-error" id="errSize">Please select a size.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fieldQty">Quantity *</label>
+            <select id="fieldQty" name="quantity" aria-required="true">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fieldColor">Colour Preference</label>
+            <input type="text" id="fieldColor" name="color"
+                   placeholder="e.g. Black, Navy…"
+                   maxlength="40" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fieldAddress">Delivery Address *</label>
+          <textarea id="fieldAddress" name="address"
+                    placeholder="House/flat, street, city, province…"
+                    rows="3"
+                    maxlength="300"
+                    aria-required="true"></textarea>
+          <span class="field-error" id="errAddress">Please enter your delivery address.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="fieldNotes">Additional Notes</label>
+          <textarea id="fieldNotes" name="notes"
+                    placeholder="Any special requests or questions…"
+                    rows="2"
+                    maxlength="300"></textarea>
+        </div>
+      </form>
+
+      <div class="modal__footer">
+        <button class="btn--wa-full" id="sendWhatsAppBtn" type="button" onclick="submitOrder()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Send Order on WhatsApp
+        </button>
+        <p class="modal__disclaimer">
+          Tapping the button opens WhatsApp with your order pre-filled.<br>
+          No payment is collected here — you'll confirm with our team directly.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ==========================================================
+       CONFIGURATION
+       =========================================================
+       WHATSAPP_NUMBER: International format, no + or spaces.
+       To change, update this single constant — it propagates
+       automatically to every dynamic link on the page.
+    ========================================================== */
+    const WHATSAPP_NUMBER = "923154362231";
+
+    /* ==========================================================
+       PRODUCT CATALOGUE
+       =========================================================
+       Add, remove, or edit products here.
+       Fields:
+         id        — unique identifier (string)
+         name      — product display name
+         category  — category label shown above name
+         desc      — short description (keep under ~100 chars)
+         price     — current price in PKR (number)
+         oldPrice  — optional crossed-out price (number or null)
+         badge     — optional badge text e.g. "New", "Sale" (string or null)
+         sizes     — array of available size strings
+         image     — URL to product image (replace with your own)
+         gradient  — fallback CSS gradient when image fails / for placeholder
+    ========================================================== */
+    const PRODUCTS = [
+      {
+        id: "nx-001",
+        name: "BLUE NIGHT SUIT",
+        category: "Night Suit",
+        desc: "NIGHT SUIT WITH BOth TOP AND BOTTOM. COMFORTABLE, SOFT AND PREMIUM FABRIC",
+        price: 1599,
+        oldPrice: 2000,
+        badge: "Best Seller",
+        sizes: ["S","M","L","XL"],
+        image: "1.jpeg",
+        gradient: "linear-gradient(135deg,#1a1612,#2a2014)"
+      },
+      {
+        id: "nx-002",
+        name: "BLACK PINK NIGHT SUIT",
+        category: "Night Suit",
+        desc: "NIGHT SUIT WITH T-Shirt AND BAGGY TROUSER. COMFORTABLE, SOFT, TAPERED FIT AND PREMIUM FABRIC",
+        price: 1599,
+        oldPrice: 2000,
+        badge: "New",
+        sizes: ["S","M","L","XL"],
+        image: "2.jpeg",
+        gradient: "linear-gradient(135deg,#111418,#1e2428)"
+      },
+      {
+        id: "nx-003",
+        name: "FUNKY NIGHTSUIT",
+        category: "Night suit",
+        desc: "Lightweight satin-finish T-shirt with a printed best quality trouser. Works dressed up or down.",
+        price: 1599,
+        oldPrice: 2000,
+        badge: null,
+        sizes: ["S","M","L","XL"],
+        image: "4.jpeg",
+        gradient: "linear-gradient(135deg,#1a1218,#2a1e24)"
+      },
+      {
+        id: "nx-004",
+        name: "Top-Bottom Night Suit",
+        category: "Night Suit",
+        desc: "Breathable linen two-piece (top + bottom) in vibrant color. Perfect for the Pakistani summer.",
+        price: 1599,
+        oldPrice: 2000,
+        badge: null,
+        sizes: ["S","M","L","XL"],
+        image: "7.jpeg",
+        gradient: "linear-gradient(135deg,#1e1c14,#2c2a1e)"
+      },
+      {
+        id: "nx-005",
+        name: "Top-Bottom Night Suit",
+        category: "Night Suit",
+        desc: "Breathable linen two-piece (top + bottom) in vibrant color. Perfect for the Pakistani summer.",
+        price: 1599,
+        oldPrice: 2000,
+        badge: null,
+        sizes: ["S","M","L","XL"],
+        image: "6.jpeg",
+        gradient: "linear-gradient(135deg,#101418,#1e2428)"
+      }
+    ];
+
+    /* ==========================================================
+       STATE — tracks currently selected product for the modal
+    ========================================================== */
+    let currentProduct = null;
+
+    /* ==========================================================
+       PRODUCT CARD RENDERER
+       Iterates PRODUCTS and injects HTML into #productsGrid.
+       Each card includes size selector buttons and a WhatsApp
+       order button that passes the product id to openModal().
+    ========================================================== */
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      if (!grid) return;
+
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="product-card reveal" role="listitem" data-id="${escapeHtml(p.id)}">
+          <div class="product-card__img">
+            ${p.badge ? `<span class="product-card__badge">${escapeHtml(p.badge)}</span>` : ""}
+            <button class="product-card__wishlist"
+                    aria-label="Save ${escapeHtml(p.name)} to wishlist"
+                    onclick="toggleWishlist(this, '${escapeHtml(p.id)}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+              </svg>
+            </button>
+            <!-- Replace src with your own product image URL -->
+            <div class="product-card__img-placeholder" style="background:${p.gradient};display:flex;align-items:center;justify-content:center;pointer-events:none;position:absolute;inset:0;z-index:0;">
+              <span style="font-family:var(--font-display);font-size:2rem;color:rgba(200,169,110,0.2);letter-spacing:0.15em;">NX</span>
+            </div>
+            <img src="${escapeHtml(p.image)}"
+                 alt="${escapeHtml(p.name)}"
+                 loading="lazy"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"
+                 onerror="this.style.display='none'" />
+          </div>
+          <div class="product-card__body">
+            <p class="product-card__category">${escapeHtml(p.category)}</p>
+            <h3 class="product-card__name">${escapeHtml(p.name)}</h3>
+            <p class="product-card__desc">${escapeHtml(p.desc)}</p>
+
+            <!-- Size selector — tapping a size pre-selects it in the modal -->
+            <div class="product-card__sizes" role="group" aria-label="Select size">
+              ${p.sizes.map(s =>
+                `<button class="size-btn"
+                         data-size="${escapeHtml(s)}"
+                         data-product="${escapeHtml(p.id)}"
+                         onclick="selectSize(this)"
+                         aria-pressed="false"
+                         aria-label="Size ${escapeHtml(s)}">${escapeHtml(s)}</button>`
+              ).join("")}
+            </div>
+
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <strong>PKR ${Number(p.price).toLocaleString("en-PK")}</strong>
+                ${p.oldPrice ? `<del>PKR ${Number(p.oldPrice).toLocaleString("en-PK")}</del>` : ""}
+              </div>
+              <!-- WHATSAPP ORDER BUTTON: Opens modal on click -->
+              <button class="btn-order"
+                      onclick="openModal('${escapeHtml(p.id)}')"
+                      aria-label="Order ${escapeHtml(p.name)} via WhatsApp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Order via WhatsApp
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Re-run reveal observer on newly injected cards
+      observeRevealElements();
+    }
+
+    /* ==========================================================
+       SIZE BUTTON TOGGLE
+       Marks a size as selected on the card, and auto-populates
+       the modal's size <select> when the modal opens.
+    ========================================================== */
+    function selectSize(btn) {
+      // Deselect siblings on same card
+      const card = btn.closest(".product-card");
+      card.querySelectorAll(".size-btn").forEach(b => {
+        b.classList.remove("selected");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", "true");
+    }
+
+    /* ==========================================================
+       WISHLIST TOGGLE (UX feedback — no server side)
+    ========================================================== */
+    function toggleWishlist(btn, id) {
+      btn.classList.toggle("active");
+      const isActive = btn.classList.contains("active");
+      btn.setAttribute("aria-label", isActive ? `Remove from wishlist` : `Add to wishlist`);
+      showToast(isActive ? "Added to wishlist ♥" : "Removed from wishlist");
+    }
+
+    /* ==========================================================
+       MODAL — OPEN
+       Finds the product by id, populates the modal preview
+       header, pre-selects any size already chosen on the card,
+       then makes the overlay visible.
+    ========================================================== */
+    function openModal(productId) {
+      currentProduct = PRODUCTS.find(p => p.id === productId);
+      if (!currentProduct) return;
+
+      // Populate product preview strip
+      document.getElementById("previewName").textContent = currentProduct.name;
+      document.getElementById("previewPrice").textContent =
+        `PKR ${Number(currentProduct.price).toLocaleString("en-PK")}`;
+
+      // Pre-select size if already chosen on the product card
+      const card = document.querySelector(`.product-card[data-id="${productId}"]`);
+      const selectedSizeBtn = card ? card.querySelector(".size-btn.selected") : null;
+      const sizeSelect = document.getElementById("fieldSize");
+
+      // Populate size options dynamically from this product's available sizes
+      sizeSelect.innerHTML = `<option value="">Select a size…</option>` +
+        currentProduct.sizes.map(s =>
+          `<option value="${escapeHtml(s)}" ${selectedSizeBtn && selectedSizeBtn.dataset.size === s ? "selected" : ""}>${escapeHtml(s)}</option>`
+        ).join("");
+
+      // Clear previous errors and values (except pre-filled size)
+      clearFormErrors();
+      document.getElementById("fieldColor").value = "";
+      document.getElementById("fieldNotes").value = "";
+      document.getElementById("fieldQty").value = "1";
+
+      // Show modal
+      const overlay = document.getElementById("orderModal");
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden"; // prevent background scroll
+
+      // Focus first input for accessibility
+      setTimeout(() => document.getElementById("fieldName").focus(), 100);
+    }
+
+    /* ==========================================================
+       MODAL — CLOSE
+    ========================================================== */
+    function closeModal() {
+      document.getElementById("orderModal").classList.remove("open");
+      document.body.style.overflow = "";
+      currentProduct = null;
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+
+    // Close on overlay click (but not when clicking modal content)
+    document.getElementById("orderModal").addEventListener("click", function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Close on Escape key
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    /* ==========================================================
+       FORM VALIDATION
+       Validates required fields and displays inline error
+       messages. Returns true if the form is valid.
+    ========================================================== */
+    function validateForm() {
+      let valid = true;
+      clearFormErrors();
+
+      const name = document.getElementById("fieldName").value.trim();
+      const phone = document.getElementById("fieldPhone").value.trim();
+      const size = document.getElementById("fieldSize").value;
+      const address = document.getElementById("fieldAddress").value.trim();
+
+      // Name: required, min 2 chars
+      if (name.length < 2) {
+        showFieldError("fieldName", "errName");
+        valid = false;
+      }
+
+      // Phone: required, basic Pakistani/international format check
+      // Allows formats like 03xx-xxxxxxx, +923xx xxxxxxx, 923xxxxxxxxx, etc.
+      const phoneRegex = /^[+]?[\d\s\-()]{7,20}$/;
+      if (!phoneRegex.test(phone)) {
+        showFieldError("fieldPhone", "errPhone");
+        valid = false;
+      }
+
+      // Size: required (must not be empty)
+      if (!size) {
+        showFieldError("fieldSize", "errSize");
+        valid = false;
+      }
+
+      // Address: required, min 10 chars
+      if (address.length < 10) {
+        showFieldError("fieldAddress", "errAddress");
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    function showFieldError(fieldId, errId) {
+      document.getElementById(fieldId).classList.add("error");
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.classList.add("visible");
+    }
+
+    function clearFormErrors() {
+      document.querySelectorAll(".form-group input, .form-group select, .form-group textarea").forEach(el => {
+        el.classList.remove("error");
+      });
+      document.querySelectorAll(".field-error").forEach(el => {
+        el.classList.remove("visible");
+      });
+    }
+
+    /* ==========================================================
+       WHATSAPP MESSAGE BUILDER
+       =========================================================
+       Constructs a human-friendly, pre-formatted order message.
+       The message is URL-encoded so it can be safely embedded
+       in the wa.me deep link.
+
+       WhatsApp link format:
+         https://wa.me/<number>?text=<urlEncodedMessage>
+
+       On mobile, this opens the WhatsApp app directly.
+       On desktop, it opens WhatsApp Web.
+    ========================================================== */
+    function buildWhatsAppMessage(product, formData) {
+      const totalPrice = product.price * formData.quantity;
+      const orderRef = generateOrderRef();
+
+      // Build the message string using a template
+      // All newlines become %0A after encodeURIComponent
+      const lines = [
+        `🛍️ *NEW ORDER — NEXAURA*`,
+        ``,
+        `📦 *Order Reference:* ${orderRef}`,
+        `📅 *Date:* ${new Date().toLocaleDateString("en-PK", { weekday:"short", year:"numeric", month:"short", day:"numeric" })}`,
+        ``,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `🧥 *PRODUCT DETAILS*`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `• Item: ${product.name}`,
+        `• Category: ${product.category}`,
+        `• Size: ${formData.size}`,
+        `• Colour: ${formData.color || "Not specified"}`,
+        `• Quantity: ${formData.quantity}`,
+        `• Unit Price: PKR ${Number(product.price).toLocaleString("en-PK")}`,
+        `• *Total: PKR ${Number(totalPrice).toLocaleString("en-PK")}*`,
+        ``,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `👤 *CUSTOMER DETAILS*`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `• Name: ${formData.name}`,
+        `• Phone: ${formData.phone}`,
+        `• Delivery Address: ${formData.address}`,
+        formData.notes ? `• Notes: ${formData.notes}` : null,
+        ``,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `Please confirm availability and share payment details. Thank you! 🙏`,
+      ];
+
+      // Filter out null lines (optional fields not filled)
+      const message = lines.filter(l => l !== null).join("\n");
+
+      // encodeURIComponent safely handles all special characters
+      return encodeURIComponent(message);
+    }
+
+    /* ==========================================================
+       ORDER REF GENERATOR
+       Creates a short human-readable order reference e.g. NX-A3F2
+    ========================================================== */
+    function generateOrderRef() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let ref = "NX-";
+      for (let i = 0; i < 4; i++) {
+        ref += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return ref;
+    }
+
+    /* ==========================================================
+       SUBMIT ORDER — Main WhatsApp Integration Handler
+       1. Validates the form
+       2. Collects form values
+       3. Builds the WhatsApp deep link
+       4. Opens WhatsApp in a new tab
+       5. Closes the modal
+    ========================================================== */
+    function submitOrder() {
+      if (!currentProduct) return;
+      if (!validateForm()) {
+        // Scroll to first error within modal
+        const firstError = document.querySelector(".field-error.visible");
+        if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      // Collect sanitised form values
+      const formData = {
+        name:     sanitiseInput(document.getElementById("fieldName").value),
+        phone:    sanitiseInput(document.getElementById("fieldPhone").value),
+        size:     document.getElementById("fieldSize").value,
+        quantity: parseInt(document.getElementById("fieldQty").value, 10) || 1,
+        color:    sanitiseInput(document.getElementById("fieldColor").value),
+        address:  sanitiseInput(document.getElementById("fieldAddress").value),
+        notes:    sanitiseInput(document.getElementById("fieldNotes").value),
+      };
+
+      // Build URL-encoded WhatsApp message
+      const encodedMsg = buildWhatsAppMessage(currentProduct, formData);
+
+      // Construct the wa.me deep link
+      // wa.me works on both mobile (opens app) and desktop (opens WhatsApp Web)
+      const waURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+
+      // Open WhatsApp in a new tab
+      // "noopener noreferrer" prevents the new page from accessing window.opener
+      const waWindow = window.open(waURL, "_blank", "noopener,noreferrer");
+
+      // Fallback: if popup was blocked, navigate in the same tab
+      if (!waWindow) {
+        window.location.href = waURL;
+      }
+
+      // Close the modal and give user feedback
+      closeModal();
+      showToast("🎉 Opening WhatsApp with your order details!");
+    }
+
+    /* ==========================================================
+       GENERAL ENQUIRY (CTA band button)
+       Opens WhatsApp with a generic greeting — no product context.
+    ========================================================== */
+    function openGeneralEnquiry() {
+      const msg = encodeURIComponent(
+        "Hello NEXAURA! 👋\n\nI visited your website and would like to enquire about your clothing collection. Could you please help me?"
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    /* ==========================================================
+       SECURITY HELPERS
+       - escapeHtml: prevents XSS when inserting data into DOM
+       - sanitiseInput: strips control characters from user text
+    ========================================================== */
+    function escapeHtml(str) {
+      if (typeof str !== "string") return str;
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#x27;");
+    }
+
+    function sanitiseInput(str) {
+      if (typeof str !== "string") return "";
+      // Remove control characters (except newlines/tabs) and trim whitespace
+      return str.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim();
+    }
+
+    /* ==========================================================
+       TOAST NOTIFICATION
+    ========================================================== */
+    let toastTimer;
+    function showToast(msg, duration = 3500) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
+    }
+
+    /* ==========================================================
+       NAV — SCROLL EFFECT
+       Adds "scrolled" class (frosted glass background) after
+       the user scrolls past the hero.
+    ========================================================== */
+    const nav = document.getElementById("mainNav");
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("scrolled", window.scrollY > 60);
+    }, { passive: true });
+
+    /* ==========================================================
+       INTERSECTION OBSERVER — REVEAL ANIMATIONS
+       Adds .visible to .reveal elements as they enter the viewport,
+       triggering the CSS fadeUp transition.
+    ========================================================== */
+    function observeRevealElements() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target); // fire once
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    /* ==========================================================
+       FOOTER YEAR
+    ========================================================== */
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ==========================================================
+       INIT
+    ========================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      observeRevealElements();
+    });
+
+    // Also call immediately in case DOM is already ready
+    if (document.readyState !== "loading") {
+      renderProducts();
+      observeRevealElements();
+    }
+  </script>
+</body>
+</html>
